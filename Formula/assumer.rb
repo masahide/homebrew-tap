@@ -5,25 +5,25 @@ class Assumer < Formula
   desc "AWS assume role credential wrapper"
   homepage "https://github.com/masahide/assumer"
   license "MIT"
-  version "1.0.0"
+  version "1.1.0"
   on_macos do
     on_arm do
-      url "https://github.com/masahide/assumer/releases/download/v1.0.1/darwin-arm64.tar.gz"
-      sha256 "9a141a9bee9a07c21ba6efbbef89ed10dc28f22863b082c8ef700c0d366b3c5a"
+      url "https://github.com/masahide/assumer/releases/download/v1.1.0/darwin-arm64.tar.gz"
+      sha256 "6368675fb32da828c70bf06803414cfd5a615edff7c8ff8cf21f380eab344d05"
     end
     on_intel do
-      url "https://github.com/masahide/assumer/releases/download/v1.0.1/darwin-amd64.tar.gz"
-      sha256 "043eadb25b752c698dcd67e1e87450c573c624d295666f9e7bbbe5653e6107f0"
+      url "https://github.com/masahide/assumer/releases/download/v1.1.0/darwin-amd64.tar.gz"
+      sha256 "ec7acd55f9266d8d4673a4060ae7a1a4011f848c27c6d33b1ced5a7ab059ad5f"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/masahide/assumer/releases/download/v1.0.1/linux-arm64.tar.gz"
-      sha256 "f4d424403658f6c9b094b293c3d51385cad60209f5d51d6a2e9f0f58cc9d2ce1"
+      url "https://github.com/masahide/assumer/releases/download/v1.1.0/linux-arm64.tar.gz"
+      sha256 "349c3456bd5ab37c0d185b3708c7ebcbe465eed2313c2a23227186ea1871f3e7"
     end
     on_intel do
-      url "https://github.com/masahide/assumer/releases/download/v1.0.1/linux-amd64.tar.gz"
-	  sha256 "22208aa72c0b2d0f72ea7ade4a60599c3829c6b7bb06f6c665504f968c3f5340"
+      url "https://github.com/masahide/assumer/releases/download/v1.1.0/linux-amd64.tar.gz"
+      sha256 "4ab6655a1da4d70ca487faf0c16e59bb8d139e3577bf37158f103bf609100bdd"
     end
   end
 
@@ -35,6 +35,6 @@ class Assumer < Formula
   end
 
   test do
-    system "#{bin}/assumer -v"
+    assert_match "version #{version},", shell_output("#{bin}/assumer --version")
   end
 end
